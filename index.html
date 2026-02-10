@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;400;500;600&display=swap" rel="stylesheet">
+
+  <title>For My Love 💕</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      background: #fdecef;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .screen {
+      position: absolute;
+      inset: 0;
+      display: none;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+    }
+
+    .screen.active {
+      display: flex;
+    }
+
+    /* ===== SCREEN 1 ===== */
+    .card {
+      background: #fff;
+      width: 320px;
+      padding: 24px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    }
+
+    .card img {
+      width: 180px;
+      border-radius: 16px;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      margin: 0;
+      color: #d6336c;
+      font-size: 24px;
+    }
+
+    p {
+      color: #666;
+      font-size: 14px;
+      margin: 10px 0 20px;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    button {
+      border: none;
+      padding: 10px 22px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    button:hover {
+      transform: scale(1.08);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+
+    .yes {
+      background: #ff6b9c;
+      color: #fff;
+    }
+
+    .no {
+      background: #eee;
+      color: #444;
+    }
+
+    /* ===== POPUP CHUNG ===== */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.3);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 10;
+    }
+
+    .popup {
+      background: #fff;
+      width: 260px;
+      padding: 20px;
+      border-radius: 16px;
+      text-align: center;
+      position: relative;
+      animation: pop 0.25s ease;
+    }
+
+    @keyframes pop {
+      from { transform: scale(0.8); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .popup img {
+      width: 80px;
+      margin-bottom: 10px;
+    }
+
+    .popup h3 {
+      margin: 5px 0;
+      color: #ff4d6d;
+    }
+
+    .popup p {
+      font-size: 14px;
+      color: #555;
+    }
+
+    .sorry-btn {
+      margin-top: 12px;
+      background: #ff4d6d;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 14px;
+      cursor: pointer;
+    }
+
+    .close {
+      position: absolute;
+      top: 8px;
+      right: 12px;
+      cursor: pointer;
+      font-size: 18px;
+      color: #aaa;
+    }
+
+    /* ===== SCREEN 2 ===== */
+    .newyear {
+      background: radial-gradient(circle at top, #3b0a2a, #0a0014);
+      color: #fff;
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    .ny-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 34px;
+      color: #ffd166;
+    }
+
+    .fire-emoji {
+      animation: bounce 1s infinite;
+    }
+
+    @keyframes bounce {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+      100% { transform: translateY(0); }
+    }
+
+    .newyear h3 {
+      font-size: 26px;
+      color: #ff8fab;
+      margin: 10px 0;
+    }
+
+    .newyear p {
+      font-size: 14px;
+      color: #f1c6d3;
+      margin: 20px 0 30px;
+    }
+
+    .gift-btn {
+      background: #ff4d6d;
+      color: white;
+      padding: 14px 28px;
+      border-radius: 30px;
+      font-size: 16px;
+      border: none;
+      cursor: pointer;
+    }
+
+    /* ===== SCREEN 3 ===== */
+    .gifts {
+      background: #fdecef;
+      text-align: center;
+      padding: 30px 20px;
+    }
+
+    .gifts h2 {
+      color: #d6336c;
+      margin-bottom: 20px;
+    }
+
+    .gift-list {
+      display: flex;
+      gap: 16px;
+    }
+
+    .gift-item {
+      background: white;
+      width: 120px;
+      padding: 16px;
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .gift-item:hover {
+      transform: scale(1.1);
+      box-shadow: 0 12px 25px rgba(0,0,0,0.25);
+    }
+
+    .gift-item span {
+      font-size: 40px;
+      display: block;
+    }
+
+    /* ===== FLOWER POPUP ===== */
+    .flower-popup img {
+      width: 200px;
+      margin-top: 25px;
+      opacity: 0;
+      transform: scale(0.9);
+      transition: opacity 1s ease, transform 1s ease;
+    }
+
+    .flower-popup img.show {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* ===== LOVE LETTER ===== */
+    #letterPopup .popup {
+      background: transparent;
+      box-shadow: none;
+      width: 580px;
+      padding: 30px;
+    }
+
+    #letterPopup .envelope {
+      width: 450px;
+      height: 280px;
+      position: relative;
+    }
+
+    #letterPopup .envelope-back {
+      position: absolute;
+      inset: 0;
+      background: #ffb3c6;
+      border-radius: 16px;
+      z-index: 1;
+    }
+
+    #letterPopup .envelope-front {
+      position: absolute;
+      inset: 0;
+      background: #ff8fab;
+      clip-path: polygon(0 0, 100% 0, 50% 60%);
+      transform-origin: top;
+      animation: openEnvelope 1s ease forwards;
+      z-index: 3;
+    }
+
+    #letterPopup .letter {
+      position: absolute;
+      top: 24px;
+      left: 16px;
+      right: 16px;
+      min-height: 180px;
+      padding: 20px 18px 26px;
+      background: #fff;
+      border-radius: 12px;
+      font-family: 'Comic Sans MS', 'Segoe Script', cursive;
+      font-size: 14px;
+      line-height: 1.7;
+      color: #444;
+      transform: translateY(50px);
+      opacity: 0;
+      animation: letterUp 1s ease forwards;
+      animation-delay: 0.6s;
+      z-index: 2;
+    }
+
+    @keyframes openEnvelope {
+      to { transform: rotateX(180deg); }
+    }
+
+    @keyframes letterUp {
+      to { transform: translateY(-10px); opacity: 1; }
+    }
+
+    /* ===== MUSIC POPUP (THÊM) ===== */
+    .music-popup {
+      width: 340px;
+    }
+
+    .music-popup iframe {
+      width: 100%;
+      height: 190px;
+      border-radius: 12px;
+      margin-top: 12px;
+    }
+
+    /* ===== HEART FLOATING ===== */
+    .heart {
+      position: fixed;
+      bottom: -20px;
+      opacity: 0.8;
+      pointer-events: none;
+      animation: floatUp 6s linear forwards;
+      z-index: 0;
+    }
+
+    @keyframes floatUp {
+      from {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+      to {
+        transform: translateY(-120vh) scale(1.6);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <audio id="loveSong" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
+
+  <!-- SCREEN 1 -->
+  <div class="screen active" id="screen1">
+    <div class="card">
+      <img src="https://i.pinimg.com/736x/74/2e/15/742e1531a34e2ea5a4c23e5bbcfa669f.jpg">
+      <h1>Hế lô bé yêu 💕</h1>
+      <p>Anh có vài thứ nhảm l cho bé đây</p>
+      <div class="buttons">
+        <button class="yes" onclick="goYes()">YES 💗</button>
+        <button class="no" onclick="showPopup()">NO ✌️</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- POPUP NO -->
+  <div class="overlay" id="overlay">
+    <div class="popup">
+      <span class="close" onclick="closePopup()">×</span>
+      <img src="https://i.pinimg.com/736x/cf/db/44/cfdb446d79a7787eb02794645208817f.jpg">
+      <h3>Cô chọn cái gì đấy? 😾</h3>
+      <p>Phải chọn yes chứ? 💥😤</p>
+      <button class="sorry-btn" onclick="closePopup()">Chọn lại mau 😠</button>
+    </div>
+  </div>
+
+  <!-- SCREEN 2 -->
+  <div class="screen newyear" id="screen2">
+    <div class="ny-title">
+      <span class="fire-emoji">🎆</span>
+      Happy New Yearrrr
+      <span class="fire-emoji">🎆</span>
+    </div>
+    <h3>My Love 💖</h3>
+    <p>Cảm ơn bé yêu đã ở bên anh suốt cả năm qua nháaaaa.</p>
+    <button class="gift-btn" onclick="openGifts()">Quà của bé yêu đây ạ🎁</button>
+  </div>
+
+  <!-- SCREEN 3 -->
+  <div class="screen gifts" id="screen3">
+    <h2>Gifts for bbi 🎁</h2>
+    <div class="gift-list">
+      <div class="gift-item" onclick="openMusic()">
+        <span>🎵</span>
+        <p>Our Song</p>
+      </div>
+      <div class="gift-item" onclick="openLetter()">
+        <span>💌</span>
+        <p>Love Letter</p>
+      </div>
+      <div class="gift-item" onclick="openFlower()">
+        <span>🌹</span>
+        <p>For You</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- FLOWER POPUP -->
+  <div class="overlay" id="flowerPopup">
+    <div class="popup flower-popup">
+      <span class="close" onclick="closeFlower()">×</span>
+      <h3>A Bouquet for You 💐</h3>
+      <p>🌻</p>
+      <img id="sunflower"
+           src="https://hoatuoihoangnga.com/data/uploads/news/2d/bo-hoa-huong-duong-1578976479130.jpg?v=1578976479">
+    </div>
+  </div>
+
+  <!-- LOVE LETTER POPUP -->
+  <div class="overlay" id="letterPopup" onclick="closeLetter(event)">
+    <div class="popup letter-popup">
+      <div class="envelope">
+        <div class="envelope-back"></div>
+        <div class="letter">
+          Chúc bé yêu năm mới vui vẻ nhéee💖<br>
+          Hi vọng bé có thể bỏ qua những lần anh occho và sẽ yêu anh nhiều hơn ạ<br>
+          Anh cũng sẽ cố gắng thay đổi bản thân không xấu tính với bé nữa<br>
+          Ước gì năm sau mình có thể đón giao thừa với nhau nhỉ? <br>
+          Bé cũng đừng lo khi phải yêu xa vì anh sẽ không để ý ai ngoài bé đâu ạ<br>
+          Anh yêu bé nhiều lắmmm 💌
+        </div>
+        <div class="envelope-front"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MUSIC POPUP -->
+  <div class="overlay" id="musicPopup">
+    <div class="popup music-popup">
+      <span class="close" onclick="closeMusic()">×</span>
+      <h3>Our Song 💖</h3>
+      <div id="ytContainer"></div>
+    </div>
+  </div>
+
+  <script>
+    function goYes() {
+      screen1.classList.remove("active");
+      screen2.classList.add("active");
+    }
+
+    function showPopup() {
+      overlay.style.display = "flex";
+    }
+
+    function closePopup() {
+      overlay.style.display = "none";
+    }
+
+    function openGifts() {
+      screen2.classList.remove("active");
+      screen3.classList.add("active");
+    }
+
+    function openFlower() {
+      const popup = document.getElementById("flowerPopup");
+      const flower = document.getElementById("sunflower");
+      popup.style.display = "flex";
+      flower.classList.remove("show");
+      setTimeout(() => flower.classList.add("show"), 1000);
+    }
+
+    function closeFlower() {
+      document.getElementById("flowerPopup").style.display = "none";
+    }
+
+    function openLetter() {
+      document.getElementById("letterPopup").style.display = "flex";
+    }
+
+    function closeLetter(e) {
+      if (e.target.id === "letterPopup") {
+        document.getElementById("letterPopup").style.display = "none";
+      }
+    }
+
+    function openMusic() {
+      document.getElementById("musicPopup").style.display = "flex";
+      document.getElementById("ytContainer").innerHTML = `
+        <iframe 
+          src="https://www.youtube.com/embed/eLppcrYuNf8?autoplay=1"
+          frameborder="0"
+          allow="autoplay; encrypted-media"
+          allowfullscreen>
+        </iframe>`;
+    }
+
+    function closeMusic() {
+      document.getElementById("musicPopup").style.display = "none";
+      document.getElementById("ytContainer").innerHTML = "";
+    }
+
+    setInterval(() => {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerText = "💖";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = 14 + Math.random() * 20 + "px";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 6000);
+    }, 500);
+  </script>
+
+</body>
+</html>
